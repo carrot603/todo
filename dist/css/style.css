@@ -1,0 +1,116 @@
+html, body { margin: 0; height: 100%; }
+body {
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #fafafa;
+  font-family: system-ui, sans-serif;
+}
+#board { position: relative; height: 100vh; height: 100dvh; }
+.card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  color: #1b1b1b;
+  font-weight: 600;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+#add-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 10;
+  width: 56px; height: 56px; border: 0; border-radius: 50%;
+  background: #333; color: #fff; font-size: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+#editor { border: 0; border-radius: 12px; padding: 16px; width: min(90vw, 360px); }
+#editor label { display: block; margin-bottom: 10px; }
+#editor input, #editor select, #editor textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font-size: 16px;
+}
+#editor menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 12px 0 0; }
+
+
+.card .due { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
+#delete-btn { margin-right: auto; color: #c0392b; }
+
+.card {
+  cursor: grab;
+  touch-action: none;          /* 手指按在方塊上是拖曳，不是捲動頁面 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card.dragging {
+  cursor: grabbing;
+  z-index: 5;
+  opacity: 0.85;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;   /* 很長的英文單字或網址也會換行 */
+  line-height: 1.25;
+}
+
+.card .check {
+  position: absolute; top: 4px; left: 4px;
+  width: 22px; height: 22px; padding: 0;
+  border: 2px solid rgba(0, 0, 0, 0.45); border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: #1b1b1b; font-size: 14px; line-height: 1;
+  cursor: pointer;
+}
+.card .check::after { content: ""; position: absolute; inset: -10px; }  /* 加大手指可點的範圍 */
+.card.done { opacity: 0.55; text-decoration: line-through; }
+.card.done .check { background: rgba(0, 0, 0, 0.55); color: #fff; }
+
+#mode-bar {
+  position: fixed; left: 16px; bottom: 16px; z-index: 10;
+  display: flex; padding: 4px; border-radius: 22px; background: #333;
+}
+#mode-bar button {
+  border: 0; border-radius: 18px; padding: 8px 14px;
+  background: transparent; color: #ddd; font-size: 15px;
+}
+#mode-bar button.active { background: #fff; color: #222; }
+
+.lane-title {
+  position: absolute; box-sizing: border-box; height: 32px; padding-bottom: 4px;
+  border-bottom: 4px solid #999; font-weight: 700; pointer-events: none;
+}
+body.auto-layout .card { touch-action: auto; cursor: pointer; }  /* 排列模式：手指可以滑動捲動 */
+
+.divider {
+  position: absolute; top: 0; bottom: 0; width: 0;
+  border-left: 2px solid #ccc; pointer-events: none;
+}
+
+#editor .group { margin-bottom: 10px; }
+#related-list {
+  max-height: 140px; overflow-y: auto; margin-top: 4px;
+  padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px;
+}
+#editor #related-list label { margin: 0 0 6px; }
+#editor #related-list input { display: inline; width: auto; margin: 0 6px 0 0; }
+
+#links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#links line {
+  stroke: #666; stroke-width: 2; stroke-dasharray: 8 6; stroke-linecap: round;
+}
+
+#settings { border: 0; border-radius: 12px; padding: 16px; width: min(90vw, 360px); }
+#settings h3 { margin: 0 0 12px; }
+#settings .group { margin-bottom: 10px; }
+#settings menu { display: flex; justify-content: flex-end; padding: 0; margin: 12px 0 0; }
+.type-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.type-row input[type="color"] { width: 40px; height: 36px; padding: 0; border: 0; background: none; }
+.type-row input[type="text"] { flex: 1; min-width: 0; padding: 6px 8px; font-size: 16px; }
+.type-row button { color: #c0392b; }
+.row-buttons { display: flex; gap: 8px; margin-top: 6px; }
+.row-buttons button { flex: 1; padding: 8px; font-size: 15px; }
