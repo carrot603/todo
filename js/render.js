@@ -97,8 +97,8 @@ export function render(items, types, view = {}) {
   board.style.width = Math.max(CANVAS_MIN_WIDTH, maxRight + CANVAS_PADDING) + "px";
 
   // 內容比螢幕高時才允許上下捲動
+  const scroller = document.getElementById("scroller");
   const contentH = maxBottom + 100;
-  const tall = contentH > window.innerHeight;
+  const tall = contentH > scroller.clientHeight;
   board.style.height = tall ? contentH + "px" : "";
-  document.body.style.overflowY = tall ? "auto" : "hidden";
-}
+  scroller.style.overflowY = tall ? "auto" : "hidden";

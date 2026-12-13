@@ -1,11 +1,12 @@
-html, body { margin: 0; height: 100%; }
-body {
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: #fafafa;
-  font-family: system-ui, sans-serif;
+html, body { margin: 0; height: 100%; overflow: hidden; }   /* 頁面本身不捲動 */
+body { background: #fafafa; font-family: system-ui, sans-serif; }
+#scroller {
+  position: fixed; inset: 0;                    /* 高度固定為螢幕高度 */
+  overflow-x: auto; overflow-y: hidden;         /* 只有這一層可以橫向捲動 */
+  overscroll-behavior: contain;
 }
-#board { position: relative; height: 100vh; height: 100dvh; }
+#board { position: relative; height: 100%; }    /* 寬度由程式依內容設定，向右延伸 */
+
 .card {
   position: absolute;
   box-sizing: border-box;

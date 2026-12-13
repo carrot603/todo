@@ -27,7 +27,7 @@ async function refresh() {
 await refresh();
 
 document.getElementById("add-btn").addEventListener("click", async () => {
-  const draft = newItem({ x: Math.round(window.scrollX + 40), y: 40 });
+  const draft = newItem({ x: Math.round(document.getElementById("scroller").scrollLeft + 40), y: 40 });
   const result = await openEditor(draft, types, { others: items });
   if (result && result !== "delete") {
     await saveItemWithLinks(result);
@@ -80,7 +80,7 @@ document.getElementById("mode-bar").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn?.dataset.mode) return;
   mode = btn.dataset.mode;
-  window.scrollTo(0, 0);
+  document.getElementById("scroller").scrollTo(0, 0);
   draw();
 });
 
