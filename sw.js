@@ -1,4 +1,4 @@
-const CACHE = "todo-v1";   // 每次改了任何被快取的檔案，就把版本號加一（v2、v3…）
+const CACHE = "todo-v2";   // 每次改了任何被快取的檔案，就把版本號加一（v2、v3…）
 
 const ASSETS = [
   "./",

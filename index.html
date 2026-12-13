@@ -8,6 +8,29 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2b2b2b">
   <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    function showError(text) {
+      const pre = document.createElement("pre");
+      pre.style.cssText =
+        "position:fixed;inset:0;z-index:99;margin:0;padding:12px;background:#fff;color:#c00;font-size:13px;white-space:pre-wrap;overflow:auto";
+      pre.textContent = text;
+      document.documentElement.append(pre);
+    }
+    window.addEventListener(
+      "error",
+      (e) =>
+        showError(
+          "錯誤：" + (e.message || "") + "\n" +
+          (e.filename || e.target?.src || e.target?.href || "") + ":" + (e.lineno || "")
+        ),
+      true
+    );
+    window.addEventListener("unhandledrejection", (e) =>
+      showError("未處理的錯誤：" + (e.reason?.stack || e.reason))
+    );
+  </script>
+
 </head>
 <body>
   <div id="board"></div>
